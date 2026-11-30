@@ -375,26 +375,6 @@
       background: #F2FCFE;
     }
 
-    .portal-link-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-top: 10px;
-    }
-    .portal-link-url {
-      flex: 1;
-      font-size: 0.78rem;
-      color: var(--primary);
-      font-family: 'JetBrains Mono', monospace;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
     .auth-shell {
       width: 100%;
       max-width: 980px;
@@ -1421,7 +1401,7 @@
       </div>
       <h1 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;">Pilih Portal Masuk Ujian Online</h1>
       <p style="color:var(--text-secondary);max-width:560px;margin:8px auto 0;font-size:0.94rem;">
-        Gunakan link portal yang sesuai dengan peran Anda agar tidak salah masuk antara <strong>Admin/Guru</strong> dan <strong>Siswa</strong>.
+        Silakan pilih portal yang sesuai dengan peran Anda sebagai <strong>Siswa</strong> atau <strong>Admin & Guru</strong>.
       </p>
 
       <div class="gateway-grid">
@@ -1433,14 +1413,15 @@
             <p style="font-size:0.88rem;color:var(--text-secondary);">
               Masuk untuk mengerjakan ujian CBT online, melihat jadwal ujian aktif, dan memantau riwayat nilai Anda.
             </p>
-            <div class="portal-link-box" style="margin-top:14px;">
-              <span class="portal-link-url" id="gwStudentLink">/siswa</span>
-              <button class="btn btn-sm btn-secondary" onclick="window.copyPortalLink('siswa')">Salin</button>
-            </div>
           </div>
-          <button class="btn btn-cyan" style="width:100%;margin-top:18px;padding:12px;" onclick="window.navigatePortal('siswa')">
-            Masuk Portal Siswa →
-          </button>
+          <div style="display:flex;gap:8px;margin-top:20px;">
+            <button class="btn btn-cyan" style="flex:1;padding:12px;" onclick="window.navigatePortal('siswa')">
+              Masuk Portal Siswa →
+            </button>
+            <button class="btn btn-secondary" title="Salin Link Portal Siswa" onclick="window.copyPortalLink('siswa')">
+              🔗 Salin Link
+            </button>
+          </div>
         </div>
 
         <!-- Kartu Portal Admin & Guru -->
@@ -1451,14 +1432,15 @@
             <p style="font-size:0.88rem;color:var(--text-secondary);">
               Kelola data guru, data siswa, bank soal (KaTeX), jadwal ujian, cetak kartu peserta, impor Excel, dan rekap nilai.
             </p>
-            <div class="portal-link-box" style="margin-top:14px;">
-              <span class="portal-link-url" id="gwTeacherLink">/guru</span>
-              <button class="btn btn-sm btn-secondary" onclick="window.copyPortalLink('guru')">Salin</button>
-            </div>
           </div>
-          <button class="btn btn-primary" style="width:100%;margin-top:18px;padding:12px;" onclick="window.navigatePortal('guru')">
-            Masuk Portal Admin & Guru →
-          </button>
+          <div style="display:flex;gap:8px;margin-top:20px;">
+            <button class="btn btn-primary" style="flex:1;padding:12px;" onclick="window.navigatePortal('guru')">
+              Masuk Portal Admin & Guru →
+            </button>
+            <button class="btn btn-secondary" title="Salin Link Portal Guru" onclick="window.copyPortalLink('guru')">
+              🔗 Salin Link
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1502,7 +1484,7 @@
           <span class="badge badge-primary" style="margin-bottom:8px;">PORTAL KHUSUS ADMIN & GURU</span>
           <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:4px;">Masuk Dashboard Admin / Guru</h3>
           <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:18px;">
-            Masuk menggunakan Akun Google <strong>belajar.id / Gmail</strong> yang terdaftar (misal <code style="font-size:0.78rem;">muhammad043@admin.sd.belajar.id</code>).
+            Masuk menggunakan Akun Google <strong>belajar.id / Gmail</strong> atau Email & Password yang terdaftar.
           </p>
 
           <button type="button" class="btn btn-google" id="btnGoogleGuru" onclick="window.handleGoogleLogin('guru')">
@@ -1515,12 +1497,12 @@
           <form id="guruLoginForm">
             <div class="form-group">
               <label class="form-label" for="guruEmail">Email Admin / Guru</label>
-              <input id="guruEmail" type="email" class="form-control" placeholder="muhammad043@admin.sd.belajar.id" required />
+              <input id="guruEmail" type="email" class="form-control" placeholder="nama@guru.sd.belajar.id" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="guruPassword">Password</label>
               <input id="guruPassword" type="password" class="form-control" placeholder="Masukkan password akun" required />
-              <span class="form-hint">Untuk login pertama kali, gunakan tombol <strong>Masuk dengan Akun Google</strong> di atas agar langsung terverifikasi sebagai Admin/Guru.</span>
+              <span class="form-hint">Untuk login pertama kali menggunakan akun Google, klik tombol <strong>Masuk dengan Akun Google</strong> di atas.</span>
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Masuk Dashboard Guru</button>
           </form>
@@ -1686,7 +1668,8 @@
 
     // Email Admin Utama yang otomatis mendapat hak akses Admin penuh
     const PRIMARY_ADMIN_EMAILS = [
-      "muhammad043@admin.sd.belajar.id"
+      "muhammad043@admin.sd.belajar.id",
+      "muhammadmisbahulfahmi@gmail.com"
     ];
 
     const STUDENT_DOMAIN = "siswa.educbt.id";
@@ -1832,11 +1815,7 @@
         await navigator.clipboard.writeText(url);
         showToast(`Link Portal ${type === "guru" ? "Admin & Guru" : "Siswa"} berhasil disalin!`, "success");
       } catch {
-        openModal(
-          `Salin Link Portal ${type === "guru" ? "Admin & Guru" : "Siswa"}`,
-          `<div class="form-group"><input class="form-control mono" value="${escapeHtml(url)}" readonly onclick="this.select()" /></div>`,
-          `<button class="btn btn-primary" onclick="window.closeModal()">Tutup</button>`
-        );
+        showToast(`Gagal menyalin otomatis. Gunakan rute /${type}.`, "warning");
       }
     };
 
@@ -1874,11 +1853,6 @@
       $("appShell").classList.add("hidden");
       $("authAlert").classList.add("hidden");
 
-      const gwS = $("gwStudentLink");
-      const gwT = $("gwTeacherLink");
-      if (gwS) gwS.textContent = getPortalUrl("siswa");
-      if (gwT) gwT.textContent = getPortalUrl("guru");
-
       if (state.portalMode === "gateway") {
         $("gatewayView").classList.remove("hidden");
         $("authView").classList.add("hidden");
@@ -1897,7 +1871,7 @@
       if (isGuru) {
         $("authPortalBadge").textContent = "PORTAL ADMIN & GURU";
         $("authBrandHeading").textContent = "Kelola CBT Sekolah dalam Satu Tempat";
-        $("authBrandDesc").textContent = "Tambah & impor data guru, data siswa, bank soal rumus KaTeX, jadwal ujian, dan pantau hasil ujian secara real-time.";
+        $("authBrandDesc").textContent = "Impor data guru, data siswa, bank soal rumus KaTeX, jadwal ujian, dan pantau hasil ujian secara real-time.";
         $("authFeatureList").innerHTML = `
           <div class="auth-feature-item"><span>🔐</span><div><strong>Login Akun Google belajar.id</strong><br/>Admin & guru terdaftar langsung masuk ke dashboard.</div></div>
           <div class="auth-feature-item"><span>📥</span><div><strong>Template & Impor Excel Lengkap</strong><br/>Tersedia template impor Guru, Siswa, Soal, Jadwal, dan Sekolah.</div></div>
@@ -1938,7 +1912,7 @@
         console.warn("Gagal baca users doc:", err);
       }
 
-      // 1. Jika Admin Utama (muhammad043@admin.sd.belajar.id)
+      // 1. Jika Admin Utama
       if (isPrimaryAdmin(email)) {
         const prev = existingSnap?.exists() ? existingSnap.data() : {};
         const adminProfile = {
@@ -2041,7 +2015,7 @@
       const email = $("guruEmail").value.trim().toLowerCase();
       const password = $("guruPassword").value;
       if (password.length < 6) {
-        setAuthError("Firebase Authentication mewajibkan password minimal 6 karakter. Untuk akun Admin/Guru Google (muhammad043@admin.sd.belajar.id), silakan klik tombol 'Masuk dengan Akun Google' di atas.");
+        setAuthError("Password minimal 6 karakter. Untuk akun Google belajar.id / Gmail, silakan klik tombol 'Masuk dengan Akun Google' di atas.");
         return;
       }
       showLoading(true, "Memverifikasi akun Admin / Guru...");
@@ -2074,7 +2048,7 @@
       const map = {
         "auth/invalid-credential": portal === "siswa"
           ? "NIS/Email atau Password Ujian salah. Pastikan data sudah diimpor oleh Guru/Admin."
-          : "Email atau Password salah. Jika memakai akun belajar.id, gunakan tombol 'Masuk dengan Akun Google'.",
+          : "Email atau Password salah. Jika memakai akun Google, gunakan tombol 'Masuk dengan Akun Google'.",
         "auth/user-not-found": "Akun belum terdaftar. Hubungi Admin/Guru untuk menambahkan akun Anda.",
         "auth/wrong-password": "Password yang Anda masukkan salah.",
         "auth/too-many-requests": "Terlalu banyak percobaan gagal. Silakan tunggu beberapa saat.",
@@ -2265,7 +2239,7 @@
       if (staff) {
         $("topbarActions").innerHTML = `
           <button class="btn-icon" title="Sinkronkan Data" onclick="window.refreshData()">🔄</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.copyPortalLink('siswa')">🔗 Link Siswa</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.copyPortalLink('siswa')">🔗 Salin Link Siswa</button>
           <button class="btn btn-soft btn-sm" onclick="window.openStudentModal()">+ Siswa</button>
           <button class="btn btn-primary btn-sm" onclick="window.openQuestionModal()">+ Soal</button>
         `;
@@ -2327,44 +2301,43 @@
         ? Math.round(gradedAttempts.reduce((s, a) => s + a.score, 0) / gradedAttempts.length)
         : 0;
       const pendingGrading = attempts.filter((a) => a.status === "submitted");
-
       const recentActivities = attempts.slice(0, 5);
-      const studentLink = getPortalUrl("siswa");
-      const guruLink = getPortalUrl("guru");
 
       return `
-        <!-- Top Banner Strip (Reference Inspired: Link Portal Terpisah + Aksi Cepat) -->
+        <!-- Top Banner Strip (Reference Inspired: Akses Portal & Aksi Cepat) -->
         <section class="banner-strip">
           <div class="banner-strip-header">
             <div class="banner-strip-title">
-              <span class="count-pill-square">🔗</span>
+              <span class="count-pill-square">⚡</span>
               <div>
-                <div style="font-weight:800;font-size:1rem;">Link Portal Masuk Terpisah & Ringkasan Cepat</div>
-                <div style="font-size:0.8rem;color:var(--text-secondary);">Bagikan link berbeda untuk Siswa dan Guru agar tidak salah masuk portal</div>
+                <div style="font-weight:800;font-size:1rem;">Akses Cepat Portal & Koreksi Ujian</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">Salin link masuk untuk dibagikan kepada Siswa maupun Guru</div>
               </div>
             </div>
             <button class="btn btn-sm btn-soft" onclick="window.navigateTo('students')">Kelola Siswa →</button>
           </div>
 
           <div class="quick-cards-row">
-            <div class="quick-subcard" style="flex-direction:column;align-items:stretch;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="badge badge-cyan">🧑‍🎓 Link Portal Siswa</span>
-                <button class="btn btn-sm btn-cyan" onclick="window.copyPortalLink('siswa')">Salin Link</button>
+            <div class="quick-subcard">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="quick-subcard-icon" style="background:var(--info-bg);color:#0369A1;">🧑‍🎓</div>
+                <div>
+                  <div style="font-weight:800;font-size:0.9rem;">Portal Peserta Ujian</div>
+                  <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Khusus siswa login ujian</div>
+                </div>
               </div>
-              <div class="portal-link-box">
-                <span class="portal-link-url">${escapeHtml(studentLink)}</span>
-              </div>
+              <button class="btn btn-sm btn-cyan" onclick="window.copyPortalLink('siswa')">Salin Link</button>
             </div>
 
-            <div class="quick-subcard" style="flex-direction:column;align-items:stretch;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="badge badge-primary">👨‍🏫 Link Portal Guru & Admin</span>
-                <button class="btn btn-sm btn-primary" onclick="window.copyPortalLink('guru')">Salin Link</button>
+            <div class="quick-subcard">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="quick-subcard-icon">👨‍🏫</div>
+                <div>
+                  <div style="font-weight:800;font-size:0.9rem;">Portal Admin & Guru</div>
+                  <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Khusus pengelola & pengajar</div>
+                </div>
               </div>
-              <div class="portal-link-box">
-                <span class="portal-link-url">${escapeHtml(guruLink)}</span>
-              </div>
+              <button class="btn btn-sm btn-primary" onclick="window.copyPortalLink('guru')">Salin Link</button>
             </div>
 
             <div class="quick-subcard">
@@ -2535,7 +2508,7 @@
           </div>
 
           <div class="alert-box alert-info" style="font-size:0.82rem;">
-            ℹ️ Admin utama <code style="font-weight:700;">muhammad043@admin.sd.belajar.id</code> selalu memiliki akses penuh. Guru yang didaftarkan dengan Email Google (<code>belajar.id</code> / Gmail) dapat langsung masuk lewat tombol <strong>Masuk dengan Akun Google</strong> di <strong>Portal Admin & Guru</strong>.
+            ℹ️ Guru yang didaftarkan dengan Email Google (<code>belajar.id</code> / Gmail) dapat langsung masuk lewat tombol <strong>Masuk dengan Akun Google</strong> di <strong>Portal Admin & Guru</strong>.
           </div>
 
           ${items.length === 0 ? `
@@ -3536,7 +3509,6 @@
     window.printStudentCards = () => {
       const list = state.data.students;
       if (!list.length) { showToast("Belum ada data siswa untuk dicetak.", "warning"); return; }
-      const portalLink = getPortalUrl("siswa");
       const w = window.open("", "_blank", "width=900,height=700");
       if (!w) { showToast("Izinkan pop-up browser untuk mencetak kartu peserta.", "warning"); return; }
       w.document.write(`
@@ -3558,7 +3530,7 @@
               <div class="row">Kelas: <strong>${escapeHtml(s.className || "Umum")}</strong></div>
               <div class="row">NIS / Username: <span class="code">${escapeHtml(s.nis || s.email)}</span></div>
               <div class="row">Password: <span class="code">${escapeHtml(s.initialPassword || "-")}</span></div>
-              <div class="row" style="margin-top:6px;font-size:11px;color:#444;">Link Ujian: <strong>${escapeHtml(portalLink)}</strong></div>
+              <div class="row" style="margin-top:6px;font-size:11px;color:#444;">Masuk melalui <strong>Portal Siswa</strong> menggunakan NIS & Password di atas.</div>
             </div>
           `).join("")}
         </div>
@@ -4696,12 +4668,12 @@
       showLoading(true, "Memverifikasi peran & portal akses...");
       const profile = await resolveOrSyncUserProfile(user);
 
-      // Jika akun tidak terdaftar di mana pun (bukan Admin utama, bukan di teachers, bukan di students, bukan di users)
+      // Jika akun tidak terdaftar di mana pun
       if (!profile) {
         await signOut(auth);
         showLoading(false);
         renderUnauthenticatedView();
-        setAuthError("Akun Anda belum didaftarkan oleh Admin sekolah. Hubungi Admin (muhammad043@admin.sd.belajar.id) untuk menambahkan akun Anda.");
+        setAuthError("Akun Anda belum didaftarkan oleh Admin sekolah. Hubungi Admin sekolah untuk menambahkan akun Anda.");
         return;
       }
 
