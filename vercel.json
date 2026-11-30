@@ -1,12 +1,6 @@
 {
-"cleanUrls": true,
 "rewrites": [
-{ "source": "/guru", "destination": "/index.html" },
-{ "source": "/guru/(.)", "destination": "/index.html" },
-{ "source": "/admin", "destination": "/index.html" },
-{ "source": "/admin/(.)", "destination": "/index.html" },
-{ "source": "/siswa", "destination": "/index.html" },
-{ "source": "/siswa/(.)", "destination": "/index.html" }
+{ "source": "/(.)", "destination": "/index.html" }
 ],
 "headers": [
 {
